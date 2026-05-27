@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeynep'in Mucizevi Dünyası 🌸 ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Comfortaa:wght@400;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #2c003e, #050014);
+            color: #fff;
+            font-family: 'Comfortaa', cursive;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 40px 20px;
+        }
+
+        /* Arka Planda Uçuşan Çiçek, Ayıcık ve Kalpler */
+        .floating-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1; /* En arkada */
+            overflow: hidden;
+        }
+
+        .floating-item {
+            position: absolute;
+            bottom: -50px;
+            font-size: 2rem;
+            opacity: 0.15;
+            animation: floatUp 10s linear infinite;
+        }
+
+        /* Havai Fişek ve Işık Efektleri Tuvali */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Tıklamaları engellemesin diye */
+            z-index: 2; /* Orta katman */
+        }
+
+        /* Ana Sihirli Kart */
+        .wrapper {
+            position: relative;
+            z-index: 10; /* En ön katmana aldık, artık görünmeme şansı yok! */
+            max-width: 650px;
+            width: 100%;
+            background: rgba(255, 182, 193, 0.08);
+            border: 2px solid rgba(255, 105, 180, 0.4);
+            border-radius: 30px;
+            padding: 40px 25px;
+            text-align: center;
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px); /* Safari ve bazı mobil tarayıcılar için */
+            box-shadow: 0 0 40px rgba(255, 20, 147, 0.4);
+            animation: cardGlow 4s ease-in-out infinite alternate;
+        }
+
+        /* Dev Parlayan Kalp */
+        .magic-heart {
+            font-size: 4.5rem;
+            color: #ff1493;
+            cursor: pointer;
+            display: inline-block;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px #ff1493;
+            animation: superPulse 1s infinite alternate cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 15px #ff1493;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #ffb6c1;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Bayağı Uzun Mektup Alanı */
+        .grand-letter {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 105, 180, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: left;
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #ffe4e1;
+            max-height: 350px;
+            overflow-y: auto;
+            margin-bottom: 30px;
+        }
+
+        /* Özel Tatlı Pembe Scrollbar */
+        .grand-letter::-webkit-scrollbar {
+            width: 6px;
+        }
+        .grand-letter::-webkit-scrollbar-thumb {
+            background: #ff69b4;
+            border-radius: 10px;
+        }
+
+        .grand-letter p {
+            margin-bottom: 15px;
+        }
+
+        .grand-letter strong {
+            color: #ff69b4;
+        }
+
+        /* Efsane Patlatma Butonu */
+        .epic-btn {
+            background: linear-gradient(45deg, #ff1493, #ff69b4, #ff85a2, #ff1493);
+            background-size: 300% 300%;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(255, 20, 147, 0.6);
+            transition: all 0.3s ease;
+            animation: gradientMove 3s infinite linear;
+        }
+
+        .epic-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 35px rgba(255, 20, 147, 0.9);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes superPulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15); }
+        }
+
+        @keyframes cardGlow {
+            0% { box-shadow: 0 0 30px rgba(255, 20, 147, 0.2); }
+            100% { box-shadow: 0 0 50px rgba(255, 20, 147, 0.5); }
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Uçuşan Objeler -->
+    <div class="floating-background" id="bgLayer"></div>
+
+    <!-- Havai Fişek Tuvali -->
+    <canvas id="megaCanvas"></canvas>
+
+    <!-- ANA KUTU (Artık en önde) -->
+    <div class="wrapper">
+        <div class="magic-heart" id="heartInteractive">💖</div>
+        <h1>Zeynep</h1>
+        <div class="subtitle">Benim Masalsı Dünyam</div>
+        
+        <div class="grand-letter">
+            <p><strong>Zeynep'im, Ömrümün En Güzel Baharı...</strong></p>
+            <p>Sana olan sevgimi sıradan bir sayfaya sığdıramayacağımı biliyordum. Bu yüzden burayı tıpkı senin için kıpır kıpır atan kalbim gibi, rengarenk ışıklarla, en sevdiğin ayıcıklarla, çiçeklerle ve bitmek bilmeyen havai fişeklerle doldurmak istedim. Sen benim bu hayattaki en büyük şansımsın.</p>
+            
+            <p>Gözlerinin içine baktığımda hissettiğim o huzuru dünyadaki başka hiçbir şeyde bulamıyorum. Yanındayken zamanın nasıl akıp gittiğini unutuyorum, uzağındayken ise saniyeler sanki bir yıl gibi geliyor. Hayatımı güzelleştiren, her günüme ayrı bir neşe katan kadın iyi ki varsın.</p>
+
+            <p>Biz seninle sadece bugünü değil, gelecekteki tüm güzel günleri de beraber inşa edeceğiz. Bu dijital köşe, sana olan sonsuz aşkımın küçük bir simgesi olsun. Kalbimin ritmini değiştiren, bana aşkı en saf haliyle öğreten insan...</p>
+
+            <p>Aşağıdaki butona bastığında gökyüzünde patlayacak olan her bir ışık, sana olan sevdamın büyüklüğünün birer kanıtıdır. Şunu asla unutma: Gökyüzündeki havai fişekler söner ama benim içimdeki Zeynep aşkının havai fişekleri asla sönmeyecek.</p>
+            
+            <p>Seni kelimelerin ötesinde, her şeyden çok ama çok seviyorum küçüğüm. İyi ki benim sevgilim oldun, iyi ki hayatımdasın!</p>
+        </div>
+
+        <button class="epic-btn" id="megaBtn">Sihri Ve Havai Fişekleri Patlat! 🎆</button>
+    </div>
+
+    <script>
+        // 1. Arka Planda Sürekli Uçuşan Ayıcık, Çiçek ve Kalpler
+        const bgLayer = document.getElementById('bgLayer');
+        const items = ['🧸', '🌸', '💖', '🌹', '✨', '🐾', '🌺', '💝'];
+        
+        function spawnFloatingItems() {
+            for(let i=0; i<20; i++) {
+                setTimeout(() => {
+                    const item = document.createElement('div');
+                    item.className = 'floating-item';
+                    item.innerText = items[Math.floor(Math.random() * items.length)];
+                    item.style.left = Math.random() * 100 + 'vw';
+                    item.style.animationDuration = (Math.random() * 5 + 7) + 's';
+                    item.style.fontSize = (Math.random() * 1 + 1.2) + 'rem';
+                    bgLayer.appendChild(item);
+                    
+                    setTimeout(() => item.remove(), 11000);
+                }, i * 400);
+            }
+        }
+        spawnFloatingItems();
+        setInterval(spawnFloatingItems, 11000);
+
+        // 2. Havai Fişek Sistemi
+        const canvas = document.getElementById('megaCanvas');
+        const ctx = canvas.getContext('2d');
+        const btn = document.getElementById('megaBtn');
+        const heart = document.getElementById('heartInteractive');
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        let particles = [];
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.radius = Math.random() * 3 + 1.5;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 12 + 4;
+                
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.gravity = 0.2;
+                this.friction = 0.96;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.02 + 0.015;
+                this.color = color;
+                this.shape = Math.random() > 0.5 ? 'heart' : 'circle';
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+
+                if (this.shape === 'heart') {
+                    ctx.beginPath();
+                    ctx.moveTo(this.x, this.y);
+                    ctx.bezierCurveTo(this.x - 5, this.y - 5, this.x - 10, this.y + 3, this.x, this.y + 10);
+                    ctx.bezierCurveTo(this.x + 10, this.y + 3, this.x + 5, this.y - 5, this.x, this.y);
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            update() {
+                this.vx *= this.friction;
+                this.vy *= this.friction;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+        }
+
+        function triggerFirework(x, y) {
+            const colors = ['#ff1493', '#ff69b4', '#00ffff', '#ff00ff', '#ffff00', '#ffffff'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            for (let i = 0; i < 50; i++) {
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        btn.addEventListener('click', () => {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            triggerFirework(w / 2, h / 3);
+            setTimeout(() => triggerFirework(w * 0.3, h * 0.4), 150);
+            setTimeout(() => triggerFirework(w * 0.7, h * 0.3), 300);
+        });
+
+        heart.addEventListener('click', (e) => {
+            const rect = heart.getBoundingClientRect();
+            triggerFirework(rect.left + rect.width/2, rect.top + rect.height/2);
+        });
+
+        window.addEventListener('click', (e) => {
+            if(e.target.tagName !== 'BUTTON' && e.target.id !== 'heartInteractive' && !e.target.classList.contains('grand-letter')) {
+                triggerFirework(e.clientX, e.clientY);
+            }
+        });
+
+        setInterval(() => {
+            const rx = Math.random() * window.innerWidth;
+            const ry = Math.random() * (window.innerHeight * 0.6);
+            triggerFirework(rx, ry);
+        }, 3000);
+
+        function loop() {
+            ctx.fillStyle = 'rgba(5, 0, 20, 0.3)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            particles = particles.filter(p => p.alpha > 0);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            requestAnimationFrame(loop);
+        }
+        loop();
+    </script>
+</body>
+</html>
